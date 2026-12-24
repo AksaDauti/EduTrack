@@ -2,7 +2,7 @@
 CREATE DATABASE IF NOT EXISTS edutrack;
 USE edutrack;
 
-CREATE TABLE perdoruesit (
+CREATE TABLE IF NOT EXISTS perdoruesit (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
     fjalekalimi_hash VARCHAR(255) NOT NULL,
@@ -11,14 +11,14 @@ CREATE TABLE perdoruesit (
     mbiemri VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE shkollat (
+CREATE TABLE IF NOT EXISTS shkollat (
     id INT AUTO_INCREMENT PRIMARY KEY,
     emri VARCHAR(150) NOT NULL,
     drejtori_id INT,
     FOREIGN KEY (drejtori_id) REFERENCES perdoruesit(id)
 );
 
-CREATE TABLE klasat (
+CREATE TABLE IF NOT EXISTS klasat (
     id INT AUTO_INCREMENT PRIMARY KEY,
     shkolla_id INT NOT NULL,
     kujdestari_id INT,
@@ -28,7 +28,7 @@ CREATE TABLE klasat (
     FOREIGN KEY (kujdestari_id) REFERENCES perdoruesit(id)
 );
 
-CREATE TABLE nxenesit (
+CREATE TABLE IF NOT EXISTS nxenesit (
     id INT AUTO_INCREMENT PRIMARY KEY,
     klasa_id INT NOT NULL,
     emri VARCHAR(100) NOT NULL,
@@ -38,7 +38,7 @@ CREATE TABLE nxenesit (
     FOREIGN KEY (klasa_id) REFERENCES klasat(id)
 );
 
-CREATE TABLE prindi_nxenesi (
+CREATE TABLE IF NOT EXISTS prindi_nxenesi (
     prindi_id INT NOT NULL,
     nxenesi_id INT NOT NULL,
     PRIMARY KEY (prindi_id, nxenesi_id),
@@ -46,7 +46,7 @@ CREATE TABLE prindi_nxenesi (
     FOREIGN KEY (nxenesi_id) REFERENCES nxenesit(id)
 );
 
-CREATE TABLE notat (
+CREATE TABLE IF NOT EXISTS notat (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nxenesi_id INT NOT NULL,
     kujdestari_id INT NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE notat (
     FOREIGN KEY (kujdestari_id) REFERENCES perdoruesit(id)
 );
 
-CREATE TABLE aktivitetet (
+CREATE TABLE IF NOT EXISTS aktivitetet (
     id INT AUTO_INCREMENT PRIMARY KEY,
     klasa_id INT NOT NULL,
     data DATE NOT NULL,
@@ -66,7 +66,7 @@ CREATE TABLE aktivitetet (
     FOREIGN KEY (klasa_id) REFERENCES klasat(id)
 );
 
-CREATE TABLE njoftimet (
+CREATE TABLE IF NOT EXISTS njoftimet (
     id INT AUTO_INCREMENT PRIMARY KEY,
     autori_id INT NOT NULL,
     titulli VARCHAR(150) NOT NULL,
@@ -75,10 +75,11 @@ CREATE TABLE njoftimet (
     FOREIGN KEY (autori_id) REFERENCES perdoruesit(id)
 );
 
-CREATE TABLE njoftimi_prindi (
+CREATE TABLE IF NOT EXISTS njoftimi_prindi (
     njoftimi_id INT NOT NULL,
     prindi_id INT NOT NULL,
     statusi VARCHAR(30) DEFAULT 'palexuar',
     PRIMARY KEY (njoftimi_id, prindi_id),
-    FOREIGN KEY (njoftimi);
+    FOREIGN KEY (njoftimi_id) REFERENCES njoftimet(id),
+    FOREIGN KEY (prindi_id) REFERENCES perdoruesit(id)
 );
