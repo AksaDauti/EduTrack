@@ -1,4 +1,4 @@
-```sql
+
 CREATE DATABASE IF NOT EXISTS edutrack;
 USE edutrack;
 
@@ -80,4 +80,5 @@ CREATE TABLE njoftimi_prindi (
     prindi_id INT NOT NULL,
     statusi VARCHAR(30) DEFAULT 'palexuar',
     PRIMARY KEY (njoftimi_id, prindi_id),
-    FOREIGN KEY (njoftimi
+    FOREIGN KEY (njoftimi);
+);
