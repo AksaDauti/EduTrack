@@ -9,8 +9,9 @@ interface INjoftimiRepository
     public function merrTeGjitha(): array;
 
     public function lidhMePrinderit(int $njoftimiId, array $prinderit): void;
-}
+
 public function shenoSiTeLexuar(
     int $njoftimiId,
     int $prindiId
 ): void;
+}
