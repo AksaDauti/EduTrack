@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/INxenesiService.php';
 require_once __DIR__ . '/../../data/nxenesit/INxenesiRepository.php';
+require_once __DIR__ . '/NxenesiReport.php';
 
 class NxenesiService implements INxenesiService
 {
@@ -132,7 +133,20 @@ class NxenesiService implements INxenesiService
     {
         $this->repository->numeroNeKlase($klasaId);
 
-        return $this->repository->gjejSipasKlases($klasaId);
+        $nxenesit = $this->repository->gjejSipasKlases($klasaId);
+
+        $raportet = [];
+
+        foreach ($nxenesit as $nxenesi) {
+            $raportet[] = new NxenesiReport(
+                (int) $nxenesi['id'],
+                $nxenesi['emri'],
+                $nxenesi['mbiemri'],
+                $nxenesi['klasa']
+            );
+        }
+
+        return $raportet;
     }
 
     public function merrPrinderit(int $nxenesiId): array

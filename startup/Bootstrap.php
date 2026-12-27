@@ -5,11 +5,15 @@ require_once __DIR__ . '/../data/Database.php';
 require_once __DIR__ . '/AuthService.php';
 require_once __DIR__ . '/Router.php';
 
+// Base Controller
+require_once __DIR__ . '/../presentation/BaseController.php';
+
 // M1 - Nxenesit dhe klasat
 require_once __DIR__ . '/../data/nxenesit/INxenesiRepository.php';
 require_once __DIR__ . '/../data/nxenesit/NxenesiRepository.php';
 require_once __DIR__ . '/../business/nxenesit/INxenesiService.php';
 require_once __DIR__ . '/../business/nxenesit/NxenesiService.php';
+require_once __DIR__ . '/../presentation/nxenesit/NxenesiController.php';
 
 // M2 - Progresi dhe notat
 require_once __DIR__ . '/../data/progresi/INotaRepository.php';
@@ -18,7 +22,6 @@ require_once __DIR__ . '/../business/progresi/NotaObserver.php';
 require_once __DIR__ . '/../business/progresi/ProgresiReport.php';
 require_once __DIR__ . '/../business/progresi/IProgresiService.php';
 require_once __DIR__ . '/../business/progresi/ProgresiService.php';
-require_once __DIR__ . '/../presentation/BaseController.php';
 require_once __DIR__ . '/../presentation/progresi/ProgresiController.php';
 
 // M3 - Njoftimet
@@ -53,6 +56,37 @@ class Bootstrap
             $nxenesiRepository = new NxenesiRepository($pdo);
             $nxenesiService = new NxenesiService($nxenesiRepository);
 
+            // Krijimi i Controller-it M1
+            $nxenesiController = new NxenesiController(
+                $nxenesiService,
+                $authService
+            );
+
+            // Regjistrimi i rrugeve M1
+            $router->register('POST', '/nxenes/regjistro', function () use ($nxenesiController) {
+                $nxenesiController->regjistro($_POST);
+            });
+
+            $router->register('POST', '/nxenes/transfero', function () use ($nxenesiController) {
+                $nxenesiController->transfero($_POST);
+            });
+
+            $router->register('POST', '/nxenes/cregjistro', function () use ($nxenesiController) {
+                $nxenesiController->cregjistro($_POST);
+            });
+
+            $router->register('POST', '/nxenes/cakto-kujdestarin', function () use ($nxenesiController) {
+                $nxenesiController->caktoKujdestarin($_POST);
+            });
+
+            $router->register('POST', '/nxenes/lidh-prindin', function () use ($nxenesiController) {
+                $nxenesiController->lidhPrindin($_POST);
+            });
+
+            $router->register('GET', '/nxenes/listo', function () use ($nxenesiController) {
+                $nxenesiController->listo($_GET);
+            });
+
             // Krijimi i sherbimit M2
             $notaRepository = new NotaRepository($pdo);
             $progresiService = new ProgresiService(
@@ -60,7 +94,7 @@ class Bootstrap
                 $nxenesiService
             );
 
-            // Krijimi i controller-it M2
+            // Krijimi i Controller-it M2
             $progresiController = new ProgresiController(
                 $progresiService,
                 $authService
@@ -93,7 +127,7 @@ class Bootstrap
             $aktivitetiRepository = new AktivitetiRepository($pdo);
             $aktivitetiService = new AktivitetiService($aktivitetiRepository);
 
-            // Krijimi i controller-ave M3
+            // Krijimi i Controller-ave M3
             $njoftimiController = new NjoftimiController($njoftimiService);
             $aktivitetiController = new AktivitetiController($aktivitetiService);
 
@@ -115,6 +149,7 @@ class Bootstrap
                 'authService' => $authService,
                 'router' => $router,
                 'nxenesiService' => $nxenesiService,
+                'nxenesiController' => $nxenesiController,
                 'progresiService' => $progresiService,
                 'njoftimiService' => $njoftimiService,
                 'aktivitetiService' => $aktivitetiService

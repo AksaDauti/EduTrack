@@ -79,22 +79,26 @@ class NxenesiRepository implements INxenesiRepository
     }
 
     public function gjejSipasKlases(int $klasaId): array
-    {
-        if ($klasaId <= 0) {
-            throw new InvalidArgumentException("ID e klases jo valide.");
-        }
-
-        $sql = "SELECT *
-                FROM nxenesit
-                WHERE klasa_id = :klasa_id
-                AND statusi = 'Aktiv'";
-
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['klasa_id' => $klasaId]);
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+{
+    if ($klasaId <= 0) {
+        throw new InvalidArgumentException("ID e klases jo valide.");
     }
 
+    $sql = "SELECT
+                n.id,
+                n.emri,
+                n.mbiemri,
+               CONCAT(k.niveli, COALESCE(k.paralelja, '')) AS klasa
+            FROM nxenesit n
+            INNER JOIN klasat k ON n.klasa_id = k.id
+            WHERE n.klasa_id = :klasa_id
+            AND n.statusi = 'Aktiv'";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['klasa_id' => $klasaId]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
     public function numeroNeKlase(int $klasaId): int
     {
         if ($klasaId <= 0) {

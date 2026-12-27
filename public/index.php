@@ -1,8 +1,5 @@
 <?php
-require_once __DIR__ . '/../startup/Bootstrap.php';
-
-$app = Bootstrap::start();
-$router = $app['router'];
+require_once __DIR__ . '/../startup/index.php';
 
 $router->register('GET', '/', function () use ($app) {
     $aktivitetet = $app['aktivitetiService']->merrAktivitetet();
