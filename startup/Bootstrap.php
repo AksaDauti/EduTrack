@@ -22,7 +22,7 @@ require_once __DIR__ . '/../business/aktivitetet/IAktivitetiService.php';
 require_once __DIR__ . '/../business/aktivitetet/AktivitetiService.php';
 
 // M3 - Controllers
-require_once __DIR__ . '/../presentation/njoftimiController.php';
+require_once __DIR__ . '/../presentation/progresi/NjoftimiController.php';
 require_once __DIR__ . '/../presentation/aktivitetiController.php';
 
 class Bootstrap
