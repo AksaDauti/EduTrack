@@ -57,12 +57,14 @@ class Bootstrap
             $router->register('POST', '/njoftim/krijo', function () use ($njoftimiController) {
                 $njoftimiController->krijoNjoftim();
             });
+            $router->register('POST', '/njoftim/lexo', function () use ($njoftimiController) {
+            $njoftimiController->shenoSiTeLexuar();
+            });
+
             
             $router->register('POST', '/aktivitet/krijo', function () use ($aktivitetiController) {
                 $aktivitetiController->krijoAktivitet();
             });
-
-        
             return [
                 'pdo' => $pdo,
                 'authService' => $authService,
