@@ -14,6 +14,7 @@ class NjoftimiReport
         $this->titulli = $data['titulli'] ?? '';
         $this->permbajtja = $data['permbajtja'] ?? '';
         $this->data = $data['data'] ?? '';
-        $this->statusi = $data['statusi'] ?? 'palexuar';
+        $this->statusi = $data['statusi'] ?? 'derguar';
     }
 }
+
