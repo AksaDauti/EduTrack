@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/INjoftimiService.php';
@@ -29,8 +30,14 @@ class NjoftimiService implements INjoftimiService, NotaObserver
         string $tema,
         string $pershkrimi
     ): int {
-        if ($kujdestariId <= 0 || $klasaId <= 0 || trim($tema) === '') {
-            throw new InvalidArgumentException("Te dhenat e aktivitetit jane te pavlefshme.");
+        if (
+            $kujdestariId <= 0 ||
+            $klasaId <= 0 ||
+            trim($tema) === ''
+        ) {
+            throw new InvalidArgumentException(
+                "Te dhenat e aktivitetit jane te pavlefshme."
+            );
         }
 
         return $this->repository->ruajAktivitet([
@@ -40,13 +47,20 @@ class NjoftimiService implements INjoftimiService, NotaObserver
         ]);
     }
 
-    public function merrAktivitetet(int $klasaId, string $data): array
-    {
+    public function merrAktivitetet(
+        int $klasaId,
+        string $data
+    ): array {
         if ($klasaId <= 0 || trim($data) === '') {
-            throw new InvalidArgumentException("Klasa ose data nuk jane valide.");
+            throw new InvalidArgumentException(
+                "Klasa ose data nuk jane valide."
+            );
         }
 
-        return $this->repository->merrAktivitetet($klasaId, $data);
+        return $this->repository->merrAktivitetet(
+            $klasaId,
+            $data
+        );
     }
 
     public function dergoNjoftim(
@@ -55,9 +69,31 @@ class NjoftimiService implements INjoftimiService, NotaObserver
         string $teksti,
         array $prindiIds
     ): int {
-        if ($autoriId <= 0 || trim($titulli) === '' || trim($teksti) === '' || empty($prindiIds)) {
-            throw new InvalidArgumentException("Te dhenat e njoftimit jane te pavlefshme.");
+        if (
+            $autoriId <= 0 ||
+            trim($titulli) === '' ||
+            trim($teksti) === ''
+        ) {
+            throw new InvalidArgumentException(
+                "Te dhenat e njoftimit jane te pavlefshme."
+            );
         }
+
+        $prindiIds = array_values(array_unique(array_filter(
+            array_map('intval', $prindiIds),
+            fn($id) => $id > 0
+        )));
+
+        if (empty($prindiIds)) {
+            throw new InvalidArgumentException(
+                "Nuk ka prinder valide per njoftim."
+            );
+        }
+
+        $prinderit = array_map(
+            fn($id) => ['id' => $id],
+            $prindiIds
+        );
 
         $id = $this->repository->ruaj([
             'autori_id' => $autoriId,
@@ -65,19 +101,10 @@ class NjoftimiService implements INjoftimiService, NotaObserver
             'permbajtja' => trim($teksti)
         ]);
 
-        $prinderit = [];
-
-        foreach (array_unique($prindiIds) as $prindiId) {
-            if ((int) $prindiId > 0) {
-                $prinderit[] = ['id' => (int) $prindiId];
-            }
-        }
-
-        if (empty($prinderit)) {
-            throw new InvalidArgumentException("Nuk ka prinder valide.");
-        }
-
-        $this->repository->lidhMePrinderit($id, $prinderit);
+        $this->repository->lidhMePrinderit(
+            $id,
+            $prinderit
+        );
 
         return $id;
     }
@@ -85,10 +112,14 @@ class NjoftimiService implements INjoftimiService, NotaObserver
     public function merrNjoftimet(int $prindiId): array
     {
         if ($prindiId <= 0) {
-            throw new InvalidArgumentException("ID e prindit nuk eshte valide.");
+            throw new InvalidArgumentException(
+                "ID e prindit nuk eshte valide."
+            );
         }
 
-        $njoftimet = $this->repository->merrPerPrind($prindiId);
+        $njoftimet = $this->repository->merrPerPrind(
+            $prindiId
+        );
 
         return array_map(
             fn($njoftim) => new NjoftimiReport($njoftim),
@@ -119,31 +150,46 @@ class NjoftimiService implements INjoftimiService, NotaObserver
     public function merrNjoftimSipasId(int $id): ?array
     {
         if ($id <= 0) {
-            throw new InvalidArgumentException("ID jo valide.");
+            throw new InvalidArgumentException(
+                "ID jo valide."
+            );
         }
 
         return $this->repository->gjejSipasId($id);
     }
 
-    public function shenoSiTeLexuar(int $njoftimiId, int $prindiId): void
-    {
+    public function shenoSiTeLexuar(
+        int $njoftimiId,
+        int $prindiId
+    ): void {
         if ($njoftimiId <= 0 || $prindiId <= 0) {
-            throw new InvalidArgumentException("ID jo valide.");
+            throw new InvalidArgumentException(
+                "ID jo valide."
+            );
         }
 
-        $this->repository->shenoSiTeLexuar($njoftimiId, $prindiId);
+        $this->repository->shenoSiTeLexuar(
+            $njoftimiId,
+            $prindiId
+        );
     }
 
-    public function onNotaRuajtur(int $notaId, int $nxenesiId): void
-    {
+    public function onNotaRuajtur(
+        int $notaId,
+        int $nxenesiId
+    ): void {
         try {
-            $nota = $this->notaRepository->gjejSipasId($notaId);
+            $nota = $this->notaRepository->gjejSipasId(
+                $notaId
+            );
 
             if ($nota === null) {
                 return;
             }
 
-            $prinderit = $this->nxenesiService->merrPrinderit($nxenesiId);
+            $prinderit = $this->nxenesiService->merrPrinderit(
+                $nxenesiId
+            );
 
             if (empty($prinderit)) {
                 return;
@@ -163,7 +209,10 @@ class NjoftimiService implements INjoftimiService, NotaObserver
             );
 
         } catch (Throwable $e) {
-            error_log("Gabim gjate krijimit te njoftimit automatik: " . $e->getMessage());
+            error_log(
+                "Gabim gjate krijimit te njoftimit automatik: " .
+                $e->getMessage()
+            );
         }
     }
 }
