@@ -19,12 +19,17 @@ class NjoftimiService implements INjoftimiService
                 "Titulli dhe përmbajtja janë të detyrueshme."
             );
         }
+        $njoftimiId = $this->repository->ruaj([
+        'autori_id' => $autoriId,
+        'titulli' => $titulli,
+        'permbajtja' => $permbajtja
+]);
 
-        return $this->repository->ruaj([
-            'autori_id' => $autoriId,
-            'titulli' => $titulli,
-            'permbajtja' => $permbajtja
-        ]);
+$prinderit = $this->repository->merrTeGjithePrinderit();
+
+$this->repository->lidhMePrinderit($njoftimiId, $prinderit);
+
+return $njoftimiId;
     }
 
     public function merrNjoftimet(): array
