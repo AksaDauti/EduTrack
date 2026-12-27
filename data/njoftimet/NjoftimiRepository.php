@@ -132,7 +132,7 @@ class NjoftimiRepository implements INjoftimiRepository
         $sql = "SELECT n.*, np.statusi
                 FROM njoftimet n
                 INNER JOIN njoftimi_prindi np
-                ON n.id = np.njoftimi_id
+                ON n.id = np.njoftim_id
                 WHERE np.prindi_id = :prindi_id
                 ORDER BY n.data DESC";
 
