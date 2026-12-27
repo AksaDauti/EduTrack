@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . ../../business/njoftimet/INjoftimiService.php';
+require_once __DIR__ . '/../../business/njoftimet/INjoftimiService.php';
 
 class NjoftimiController
 {
