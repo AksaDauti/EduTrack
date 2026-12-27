@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/../../business/njoftimet/INjoftimiService.php';
 
 class NjoftimiController
@@ -10,44 +11,138 @@ class NjoftimiController
         $this->njoftimiService = $njoftimiService;
     }
 
-    public function krijoNjoftim(): void
+    private function perdoruesiAktual(): array
+    {
+        return $_SESSION['user'] ?? [];
+    }
+
+    private function kerkoRolin(array $rolet): array
+    {
+        $user = $this->perdoruesiAktual();
+
+        if (empty($user)) {
+            http_response_code(401);
+            throw new RuntimeException("Duhet te kyqeni fillimisht.");
+        }
+
+        $roli = strtolower($user['roli'] ?? '');
+
+        if ($roli === 'mesimdhenes') {
+            $roli = 'kujdestar';
+        }
+
+        $rolet = array_map('strtolower', $rolet);
+
+        if (!in_array($roli, $rolet, true)) {
+            http_response_code(403);
+            throw new RuntimeException("Nuk keni autorizim per kete veprim.");
+        }
+
+        return $user;
+    }
+
+    private function pergjigju(array $data, int $status = 200): void
+    {
+        http_response_code($status);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    }
+
+    public function publikoAktivitet($req = null): void
     {
         try {
-            $autoriId = (int) $_POST['autori_id'];
-            $titulli = trim($_POST['titulli']);
-            $permbajtja = trim($_POST['permbajtja']);
+            $user = $this->kerkoRolin(['kujdestar']);
+            $data = is_array($req) ? $req : $_POST;
 
-            $njoftimiId = $this->njoftimiService->krijoNjoftim(
-                $autoriId,
-                $titulli,
-                $permbajtja
+            $id = $this->njoftimiService->publikoAktivitet(
+                (int) $user['id'],
+                (int) ($data['klasa_id'] ?? 0),
+                trim($data['tema'] ?? ''),
+                trim($data['pershkrimi'] ?? '')
             );
 
-            echo "Njoftimi u krijua me sukses. ID: " . $njoftimiId;
-
+            $this->pergjigju([
+                'sukses' => true,
+                'mesazhi' => 'Aktiviteti u publikua me sukses.',
+                'id' => $id
+            ]);
         } catch (Throwable $e) {
-            http_response_code(400);
-            echo "Gabim: " . $e->getMessage();
+            $this->pergjigju(['gabim' => $e->getMessage()], http_response_code() ?: 400);
         }
     }
 
-    public function shenoSiTeLexuar(): void
+    public function shfaqAktivitetet($req = null): void
     {
         try {
-            $njoftimiId = (int) $_POST['njoftimi_id'];
-            $prindiId = (int) $_POST['prindi_id'];
+            $this->kerkoRolin(['kujdestar', 'prind', 'drejtor', 'nxenes']);
+            $data = is_array($req) ? $req : $_GET;
 
-            $this->njoftimiService->shenoSiTeLexuar(
-                $njoftimiId,
-                $prindiId
+            $aktivitetet = $this->njoftimiService->merrAktivitetet(
+                (int) ($data['klasa_id'] ?? 0),
+                $data['data'] ?? date('Y-m-d')
             );
 
-            echo "Njoftimi u shënua si i lexuar.";
-
+            $this->pergjigju(['aktivitetet' => $aktivitetet]);
         } catch (Throwable $e) {
-            http_response_code(400);
-            echo "Gabim: " . $e->getMessage();
+            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+        }
+    }
+
+    public function dergo($req = null): void
+    {
+        try {
+            $user = $this->kerkoRolin(['kujdestar', 'drejtor']);
+            $data = is_array($req) ? $req : $_POST;
+
+            $id = $this->njoftimiService->dergoNjoftim(
+                (int) $user['id'],
+                trim($data['titulli'] ?? ''),
+                trim($data['teksti'] ?? ''),
+                $data['prindi_ids'] ?? []
+            );
+
+            $this->pergjigju([
+                'sukses' => true,
+                'mesazhi' => 'Njoftimi u dergua me sukses.',
+                'id' => $id
+            ]);
+        } catch (Throwable $e) {
+            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+        }
+    }
+
+    public function listo($req = null): void
+    {
+        try {
+            $user = $this->kerkoRolin(['prind']);
+
+            $njoftimet = $this->njoftimiService->merrNjoftimet(
+                (int) $user['id']
+            );
+
+            $this->pergjigju(['njoftimet' => $njoftimet]);
+        } catch (Throwable $e) {
+            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+        }
+    }
+
+    public function lexo($req = null): void
+    {
+        try {
+            $user = $this->kerkoRolin(['prind']);
+            $data = is_array($req) ? $req : $_POST;
+
+            $this->njoftimiService->shenoSiTeLexuar(
+                (int) ($data['njoftimi_id'] ?? 0),
+                (int) $user['id']
+            );
+
+            $this->pergjigju([
+                'sukses' => true,
+                'mesazhi' => 'Njoftimi u shenua si i lexuar.'
+            ]);
+        } catch (Throwable $e) {
+            $this->pergjigju(['gabim' => $e->getMessage()], 400);
         }
     }
 }
-
