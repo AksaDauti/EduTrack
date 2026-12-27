@@ -127,22 +127,30 @@ class Bootstrap
             $aktivitetiRepository = new AktivitetiRepository($pdo);
             $aktivitetiService = new AktivitetiService($aktivitetiRepository);
 
-            // Krijimi i Controller-ave M3
-            $njoftimiController = new NjoftimiController($njoftimiService);
-            $aktivitetiController = new AktivitetiController($aktivitetiService);
+            // Krijimi i Controller-it M3
+$njoftimiController = new NjoftimiController($njoftimiService);
 
-            // Regjistrimi i rrugeve M3
-            $router->register('POST', '/njoftim/krijo', function () use ($njoftimiController) {
-                $njoftimiController->krijoNjoftim();
-            });
+// Regjistrimi i rrugeve M3
+$router->register('POST', '/aktivitet/krijo', function () use ($njoftimiController) {
+    $njoftimiController->publikoAktivitet($_POST);
+});
 
-            $router->register('POST', '/njoftim/lexo', function () use ($njoftimiController) {
-                $njoftimiController->shenoSiTeLexuar();
-            });
+$router->register('GET', '/aktivitet', function () use ($njoftimiController) {
+    $njoftimiController->shfaqAktivitetet($_GET);
+});
 
-            $router->register('POST', '/aktivitet/krijo', function () use ($aktivitetiController) {
-                $aktivitetiController->krijoAktivitet();
-            });
+$router->register('POST', '/njoftim/dergo', function () use ($njoftimiController) {
+    $njoftimiController->dergo($_POST);
+});
+
+$router->register('GET', '/njoftim', function () use ($njoftimiController) {
+    $njoftimiController->listo();
+});
+
+$router->register('POST', '/njoftim/lexo', function () use ($njoftimiController) {
+    $njoftimiController->lexo($_POST);
+});
+
 
             return [
                 'pdo' => $pdo,
