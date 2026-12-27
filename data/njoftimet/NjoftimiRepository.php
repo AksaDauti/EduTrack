@@ -50,9 +50,9 @@ class NjoftimiRepository implements INjoftimiRepository
         int $njoftimiId,
         array $prinderit
     ): void {
-        $sql = "INSERT INTO njoftim_prindi
-                (njoftim_id, prindi_id)
-                VALUES (:njoftim_id, :prindi_id)";
+        $sql = "INSERT INTO njoftimi_prindi
+                (njoftimi_id, prindi_id)
+                VALUES (:njoftimi_id, :prindi_id)";
 
         $stmt = $this->pdo->prepare($sql);
 
@@ -62,7 +62,7 @@ class NjoftimiRepository implements INjoftimiRepository
                 : (int) $prindi;
 
             $stmt->execute([
-                ':njoftim_id' => $njoftimiId,
+                ':njoftimi_id' => $njoftimiId,
                 ':prindi_id' => $prindiId
             ]);
         }
@@ -72,14 +72,14 @@ class NjoftimiRepository implements INjoftimiRepository
         int $njoftimiId,
         int $prindiId
     ): void {
-        $sql = "UPDATE njoftim_prindi
+        $sql = "UPDATE njoftimi_prindi
                 SET statusi = 'lexuar'
-                WHERE njoftim_id = :njoftim_id
+                WHERE njoftimi_id = :njoftimi_id
                 AND prindi_id = :prindi_id";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
-            ':njoftim_id' => $njoftimiId,
+            ':njoftimi_id' => $njoftimiId,
             ':prindi_id' => $prindiId
         ]);
     }
@@ -87,7 +87,7 @@ class NjoftimiRepository implements INjoftimiRepository
     public function merrTeGjithePrinderit(): array
     {
         $stmt = $this->pdo->query(
-            "SELECT id FROM perdoruesi WHERE roli = 'prind'"
+            "SELECT id FROM perdoruesit WHERE roli = 'prind'"
         );
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -131,8 +131,8 @@ class NjoftimiRepository implements INjoftimiRepository
     {
         $sql = "SELECT n.*, np.statusi
                 FROM njoftimet n
-                INNER JOIN njoftim_prindi np
-                ON n.id = np.njoftim_id
+                INNER JOIN njoftimi_prindi np
+                ON n.id = np.njoftimi_id
                 WHERE np.prindi_id = :prindi_id
                 ORDER BY n.data DESC";
 
