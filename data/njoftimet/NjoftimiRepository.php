@@ -1,0 +1,47 @@
+<?php
+class NjoftimiRepository implements INjoftimiRepository
+{
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+
+    public function ruaj(array $njoftimi): int
+    {
+        $sql = "INSERT INTO njoftimet (autori_id, titulli, permbajtja)
+                VALUES (:autori_id, :titulli, :permbajtja)";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([
+            ':autori_id' => $njoftimi['autori_id'],
+            ':titulli' => $njoftimi['titulli'],
+            ':permbajtja' => $njoftimi['permbajtja']
+        ]);
+
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function gjejSipasId(int $id): ?array
+    {
+        $sql = "SELECT * FROM njoftimet WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id' => $id]);
+
+        $njoftimi = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $njoftimi ?: null;
+    }
+
+    public function merrTeGjitha(): array
+    {
+        $sql = "SELECT * FROM njoftimet ORDER BY data DESC";
+
+        $stmt = $this->pdo->query($sql);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
