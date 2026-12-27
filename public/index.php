@@ -40,7 +40,7 @@ $router->register('GET', '/', function () use ($app) {
         }
     }
 
-    echo "<h3>Njoftimet</h3>";
+    echo "<h3>Test-Njoftimet</h3>";
 
     if (empty($njoftimet)) {
         echo "<p>Nuk ka njoftime.</p>";
@@ -55,8 +55,9 @@ $router->register('GET', '/', function () use ($app) {
             echo '<form method="POST" action="?page=/njoftim/lexo">';
             echo '<input type="hidden" name="njoftimi_id" value="' . (int)$njoftim['id'] . '">';
             echo '<input type="number" name="prindi_id" placeholder="ID e prindit" required>';
-            echo '<button type="submit">Shëno si të lexuar</button>';
-            echo '</form>';
+         echo '<button type="submit">Shëno si të lexuar</button>';
+
+         echo '</form>';
         }
     }
 });
