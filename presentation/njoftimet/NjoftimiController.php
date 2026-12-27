@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../../business/njoftimet/INjoftimiService.php';
@@ -67,14 +68,22 @@ class NjoftimiController
                 'id' => $id
             ]);
         } catch (Throwable $e) {
-            $this->pergjigju(['gabim' => $e->getMessage()], http_response_code() ?: 400);
+            $status = http_response_code();
+            $this->pergjigju(
+                ['gabim' => $e->getMessage()],
+                $status >= 400 ? $status : 400
+            );
         }
     }
 
     public function shfaqAktivitetet($req = null): void
     {
         try {
-            $this->kerkoRolin(['kujdestar', 'prind', 'drejtor', 'nxenes']);
+            if (empty($this->perdoruesiAktual())) {
+                http_response_code(401);
+                throw new RuntimeException("Duhet te kyqeni fillimisht.");
+            }
+
             $data = is_array($req) ? $req : $_GET;
 
             $aktivitetet = $this->njoftimiService->merrAktivitetet(
@@ -84,7 +93,11 @@ class NjoftimiController
 
             $this->pergjigju(['aktivitetet' => $aktivitetet]);
         } catch (Throwable $e) {
-            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+            $status = http_response_code();
+            $this->pergjigju(
+                ['gabim' => $e->getMessage()],
+                $status >= 400 ? $status : 400
+            );
         }
     }
 
@@ -107,7 +120,11 @@ class NjoftimiController
                 'id' => $id
             ]);
         } catch (Throwable $e) {
-            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+            $status = http_response_code();
+            $this->pergjigju(
+                ['gabim' => $e->getMessage()],
+                $status >= 400 ? $status : 400
+            );
         }
     }
 
@@ -122,7 +139,11 @@ class NjoftimiController
 
             $this->pergjigju(['njoftimet' => $njoftimet]);
         } catch (Throwable $e) {
-            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+            $status = http_response_code();
+            $this->pergjigju(
+                ['gabim' => $e->getMessage()],
+                $status >= 400 ? $status : 400
+            );
         }
     }
 
@@ -133,7 +154,7 @@ class NjoftimiController
             $data = is_array($req) ? $req : $_POST;
 
             $this->njoftimiService->shenoSiTeLexuar(
-                (int) ($data['njoftimi_id'] ?? 0),
+                (int) ($data['njoftim_id'] ?? 0),
                 (int) $user['id']
             );
 
@@ -142,7 +163,11 @@ class NjoftimiController
                 'mesazhi' => 'Njoftimi u shenua si i lexuar.'
             ]);
         } catch (Throwable $e) {
-            $this->pergjigju(['gabim' => $e->getMessage()], 400);
+            $status = http_response_code();
+            $this->pergjigju(
+                ['gabim' => $e->getMessage()],
+                $status >= 400 ? $status : 400
+            );
         }
     }
 }
