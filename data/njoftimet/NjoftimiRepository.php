@@ -65,15 +65,15 @@ class NjoftimiRepository implements INjoftimiRepository
     int $njoftimiId,
     int $prindiId
 ): void {
-    $sql = "UPDATE njoftimi_prindi
+    $sql = "UPDATE njoftim_prindi
             SET statusi = 'lexuar'
-            WHERE njoftimi_id = :njoftimi_id
+            WHERE njoftim_id = :njoftim_id
             AND prindi_id = :prindi_id";
 
     $stmt = $this->pdo->prepare($sql);
 
     $stmt->execute([
-        ':njoftimi_id' => $njoftimiId,
+        ':njoftim_id' => $njoftimiId,
         ':prindi_id' => $prindiId
     ]);
 }
