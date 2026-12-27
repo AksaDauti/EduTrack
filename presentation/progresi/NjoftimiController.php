@@ -30,4 +30,24 @@ class NjoftimiController
             echo "Gabim: " . $e->getMessage();
         }
     }
+
+    public function shenoSiTeLexuar(): void
+    {
+        try {
+            $njoftimiId = (int) $_POST['njoftimi_id'];
+            $prindiId = (int) $_POST['prindi_id'];
+
+            $this->njoftimiService->shenoSiTeLexuar(
+                $njoftimiId,
+                $prindiId
+            );
+
+            echo "Njoftimi u shënua si i lexuar.";
+
+        } catch (Throwable $e) {
+            http_response_code(400);
+            echo "Gabim: " . $e->getMessage();
+        }
+    }
 }
+
