@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../business/aktivitetet/IAktivitetiService.php';
+require_once __DIR__ . '/../../business/aktivitetet/IAktivitetiService.php';
 
 class AktivitetiController
 {
