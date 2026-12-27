@@ -7,4 +7,6 @@ interface INjoftimiRepository
     public function gjejSipasId(int $id): ?array;
 
     public function merrTeGjitha(): array;
+
+    public function lidhMePrinderit(int $njoftimiId, array $prinderit): void;
 }
