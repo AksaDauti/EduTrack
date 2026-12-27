@@ -137,26 +137,19 @@ class ProgresiService implements IProgresiService
         return $shuma / count($notat);
     }
 
-    public function shtoObserver(NotaObserver $o): void
+        public function shtoObserver(NotaObserver $o): void
     {
-        if ($o === null) {
-            throw new InvalidArgumentException("Observer nuk mund te jete null.");
-        }
-
         $this->observers[] = $o;
     }
 
     private function njoftoObservers(int $notaId, int $nxenesiId): void
-{
-    foreach ($this->observers as $observer) {
-        try {
-            $observer->onNotaRuajtur($notaId, $nxenesiId);
-        } catch (Throwable $e) {
-            echo "<pre>Gabim në Observer: "
-                . htmlspecialchars($e->getMessage())
-                . "</pre>";
+    {
+        foreach ($this->observers as $observer) {
+            try {
+                $observer->onNotaRuajtur($notaId, $nxenesiId);
+            } catch (Throwable $e) {
+                error_log("Gabim në Observer: " . $e->getMessage());
+            }
         }
     }
-}
-
 }

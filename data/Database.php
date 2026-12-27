@@ -6,7 +6,7 @@ class Database
 
     private function __construct()
     {
-        $config = require __DIR__ . '/../startup/config.php';
+     $config = require __DIR__ . '/../config.php';
         $db = $config['database'];
 
         $dsn = "mysql:host=" . $db['host'] .
