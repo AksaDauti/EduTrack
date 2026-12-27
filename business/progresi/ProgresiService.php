@@ -147,13 +147,14 @@ class ProgresiService implements IProgresiService
     }
 
     private function njoftoObservers(int $notaId, int $nxenesiId): void
-    {
-        foreach ($this->observers as $observer) {
-            try {
-                $observer->onNotaRuajtur($notaId, $nxenesiId);
-            } catch (Throwable $e) {
-                // Deshtimi i njoftimit nuk e anulon ruajtjen e notes.
-            }
+{
+    foreach ($this->observers as $observer) {
+        try {
+            $observer->onNotaRuajtur($notaId, $nxenesiId);
+        } catch (Throwable $e) {
+            echo "<pre>Gabim në Observer: "
+                . htmlspecialchars($e->getMessage())
+                . "</pre>";
         }
     }
 }
