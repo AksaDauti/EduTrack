@@ -8,11 +8,24 @@ interface INjoftimiRepository
 
     public function merrTeGjitha(): array;
 
-    public function lidhMePrinderit(int $njoftimiId, array $prinderit): void;
+    public function lidhMePrinderit(
+        int $njoftimiId,
+        array $prinderit
+    ): void;
 
-public function shenoSiTeLexuar(
-    int $njoftimiId,
-    int $prindiId
-): void;
-public function merrTeGjithePrinderit(): array;
+    public function shenoSiTeLexuar(
+        int $njoftimiId,
+        int $prindiId
+    ): void;
+
+    public function merrTeGjithePrinderit(): array;
+
+    public function ruajAktivitet(array $aktiviteti): int;
+
+    public function merrAktivitetet(
+        int $klasaId,
+        string $data
+    ): array;
+
+    public function merrPerPrind(int $prindiId): array;
 }
