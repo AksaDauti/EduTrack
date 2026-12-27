@@ -40,4 +40,18 @@ class NjoftimiService implements INjoftimiService
 
         return $this->repository->gjejSipasId($id);
     }
+    public function lidhNjoftiminMePrinderit(
+    int $njoftimiId,
+    array $prinderit
+): void {
+    if ($njoftimiId <= 0) {
+        throw new InvalidArgumentException("ID e njoftimit jo valide.");
+    }
+
+    if (empty($prinderit)) {
+        return;
+    }
+
+    $this->repository->lidhMePrinderit($njoftimiId, $prinderit);
+}
 }
