@@ -54,4 +54,17 @@ class NjoftimiService implements INjoftimiService
 
     $this->repository->lidhMePrinderit($njoftimiId, $prinderit);
 }
+public function shenoSiTeLexuar(
+    int $njoftimiId,
+    int $prindiId
+): void {
+    if ($njoftimiId <= 0 || $prindiId <= 0) {
+        throw new InvalidArgumentException("ID jo valide.");
+    }
+
+    $this->repository->shenoSiTeLexuar(
+        $njoftimiId,
+        $prindiId
+    );
+}
 }
