@@ -1,3 +1,4 @@
+
 <?php
 class NjoftimiRepository implements INjoftimiRepository
 {
@@ -10,8 +11,9 @@ class NjoftimiRepository implements INjoftimiRepository
 
     public function ruaj(array $njoftimi): int
     {
-        $sql = "INSERT INTO njoftimet (autori_id, titulli, permbajtja)
-                VALUES (:autori_id, :titulli, :permbajtja)";
+        $sql = "INSERT INTO njoftimet
+                (autori_id, titulli, permbajtja, data)
+                VALUES (:autori_id, :titulli, :permbajtja, NOW())";
 
         $stmt = $this->pdo->prepare($sql);
 
@@ -42,18 +44,13 @@ class NjoftimiRepository implements INjoftimiRepository
 
         $stmt = $this->pdo->query($sql);
 
-           public function merrTeGjitha(): array
-    {
-        $sql = "SELECT * FROM njoftimet ORDER BY data DESC";
-
-        $stmt = $this->pdo->query($sql);
-
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function lidhMePrinderit(int $njoftimiId, array $prinderit): void
     {
-        $sql = "INSERT INTO njoftimi_prindi (njoftimi_id, prindi_id)
+        $sql = "INSERT INTO njoftimi_prindi
+                (njoftimi_id, prindi_id)
                 VALUES (:njoftimi_id, :prindi_id)";
 
         $stmt = $this->pdo->prepare($sql);
@@ -64,7 +61,5 @@ class NjoftimiRepository implements INjoftimiRepository
                 ':prindi_id' => (int) $prindi['id']
             ]);
         }
-    }
-
     }
 }
