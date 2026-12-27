@@ -2,8 +2,8 @@
 require_once __DIR__ . '/../startup/index.php';
 
 $router->register('GET', '/', function () use ($app) {
-    $aktivitetet = $app['aktivitetiService']->merrAktivitetet();
-    $njoftimet = $app['njoftimiService']->merrNjoftimet();
+    $aktivitetet = [];
+    $njoftimet = [];
 
     echo "<h1>EduTrack</h1>";
     echo "<p>Menaxhimi dhe monitorimi i progresit të nxënësve</p>";
