@@ -42,6 +42,29 @@ class NjoftimiRepository implements INjoftimiRepository
 
         $stmt = $this->pdo->query($sql);
 
+           public function merrTeGjitha(): array
+    {
+        $sql = "SELECT * FROM njoftimet ORDER BY data DESC";
+
+        $stmt = $this->pdo->query($sql);
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function lidhMePrinderit(int $njoftimiId, array $prinderit): void
+    {
+        $sql = "INSERT INTO njoftimi_prindi (njoftimi_id, prindi_id)
+                VALUES (:njoftimi_id, :prindi_id)";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        foreach ($prinderit as $prindi) {
+            $stmt->execute([
+                ':njoftimi_id' => $njoftimiId,
+                ':prindi_id' => (int) $prindi['id']
+            ]);
+        }
+    }
+
     }
 }
