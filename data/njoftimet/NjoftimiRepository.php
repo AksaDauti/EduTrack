@@ -48,15 +48,15 @@ class NjoftimiRepository implements INjoftimiRepository
 
     public function lidhMePrinderit(int $njoftimiId, array $prinderit): void
     {
-        $sql = "INSERT INTO njoftimi_prindi
-                (njoftimi_id, prindi_id)
-                VALUES (:njoftimi_id, :prindi_id)";
+        $sql = "INSERT INTO njoftim_prindi
+                (njoftim_id, prindi_id)
+                VALUES (:njoftim_id, :prindi_id)";
 
         $stmt = $this->pdo->prepare($sql);
 
         foreach ($prinderit as $prindi) {
             $stmt->execute([
-                ':njoftimi_id' => $njoftimiId,
+                ':njoftim_id' => $njoftimiId,
                 ':prindi_id' => (int) $prindi['id']
             ]);
         }
@@ -76,5 +76,14 @@ class NjoftimiRepository implements INjoftimiRepository
         ':njoftim_id' => $njoftimiId,
         ':prindi_id' => $prindiId
     ]);
+}
+
+public function merrTeGjithePrinderit(): array
+{
+    $sql = "SELECT id FROM perdoruesi WHERE roli = 'prind'";
+
+    $stmt = $this->pdo->query($sql);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 }
