@@ -13,6 +13,21 @@ $router->register('GET', '/', function () use ($app) {
 
     echo "<h2>Aktivitetet dhe Njoftimet</h2>";
 
+    echo "<h3>Regjistro notë</h3>";
+    echo '<form method="POST" action="?page=/nota/krijo">';
+    echo '<input type="number" name="nxenesi_id" value="1" required>';
+    echo '<input type="text" name="lenda" placeholder="Lënda" required>';
+    echo '<input type="number" name="vlera" min="1" max="5" placeholder="Nota (1-5)" required>';
+    echo '<button type="submit">Regjistro notën</button>';
+    echo '</form>';
+
+    echo "<h3>Korrigjo notën</h3>";
+    echo '<form method="POST" action="?page=/nota/korrigjo">';
+    echo '<input type="number" name="nota_id" value="1" required>';
+    echo '<input type="number" name="vlera" min="1" max="5" value="4" required>';
+    echo '<button type="submit">Korrigjo notën</button>';
+    echo '</form>';
+
     echo "<h3>Publiko aktivitet</h3>";
     echo '<form method="POST" action="?page=/aktivitet/krijo">';
     echo '<input type="number" name="klasa_id" placeholder="ID e klasës" required>';
@@ -55,9 +70,8 @@ $router->register('GET', '/', function () use ($app) {
             echo '<form method="POST" action="?page=/njoftim/lexo">';
             echo '<input type="hidden" name="njoftimi_id" value="' . (int)$njoftim['id'] . '">';
             echo '<input type="number" name="prindi_id" placeholder="ID e prindit" required>';
-         echo '<button type="submit">Shëno si të lexuar</button>';
-
-         echo '</form>';
+            echo '<button type="submit">Shëno si të lexuar</button>';
+            echo '</form>';
         }
     }
 });

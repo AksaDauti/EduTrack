@@ -158,3 +158,5 @@ class ProgresiService implements IProgresiService
         }
     }
 }
+
+}

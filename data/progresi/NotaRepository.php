@@ -54,7 +54,7 @@ class NotaRepository implements INotaRepository
     {
         $sql = "SELECT * FROM notat
                 WHERE nxenesi_id = :nxenesi_id
-                ORDER BY data DESC";
+               ORDER BY data DESC, id DESC";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['nxenesi_id' => $nxenesiId]);
