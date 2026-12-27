@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../data/Database.php';
@@ -52,17 +51,17 @@ class Bootstrap
             $authService = new AuthService($pdo);
             $router = new Router();
 
-            // Krijimi i sherbimit M1
+            // M1 - Krijimi i sherbimit
             $nxenesiRepository = new NxenesiRepository($pdo);
             $nxenesiService = new NxenesiService($nxenesiRepository);
 
-            // Krijimi i Controller-it M1
+            // M1 - Krijimi i Controller-it
             $nxenesiController = new NxenesiController(
                 $nxenesiService,
                 $authService
             );
 
-            // Regjistrimi i rrugeve M1
+            // M1 - Regjistrimi i rrugeve
             $router->register('POST', '/nxenes/regjistro', function () use ($nxenesiController) {
                 $nxenesiController->regjistro($_POST);
             });
@@ -87,20 +86,22 @@ class Bootstrap
                 $nxenesiController->listo($_GET);
             });
 
-            // Krijimi i sherbimit M2
+
+            // M2 - Krijimi i sherbimit
             $notaRepository = new NotaRepository($pdo);
+
             $progresiService = new ProgresiService(
                 $notaRepository,
                 $nxenesiService
             );
 
-            // Krijimi i Controller-it M2
+            // M2 - Krijimi i Controller-it
             $progresiController = new ProgresiController(
                 $progresiService,
                 $authService
             );
 
-            // Regjistrimi i rrugeve M2
+            // M2 - Regjistrimi i rrugeve
             $router->register('POST', '/nota/krijo', function () use ($progresiController) {
                 $progresiController->shenoNoten($_POST);
             });
@@ -113,53 +114,72 @@ class Bootstrap
                 $progresiController->shfaqProgresin($_GET);
             });
 
-            // Krijimi i sherbimit M3 - Njoftimet
+
+            // M3 - Krijimi i sherbimit te njoftimeve
             $njoftimiRepository = new NjoftimiRepository($pdo);
+
             $njoftimiService = new NjoftimiService(
                 $njoftimiRepository,
                 $nxenesiService,
                 $notaRepository
             );
 
+            // Regjistrimi i NjoftimiService si Observer i M2
             $progresiService->shtoObserver($njoftimiService);
 
-            // Krijimi i sherbimit M3 - Aktivitetet
+
+            // M3 - Krijimi i sherbimit te aktiviteteve
             $aktivitetiRepository = new AktivitetiRepository($pdo);
-            $aktivitetiService = new AktivitetiService($aktivitetiRepository);
 
-            // Krijimi i Controller-it M3
-$njoftimiController = new NjoftimiController($njoftimiService);
-
-// Regjistrimi i rrugeve M3
-$router->register('POST', '/aktivitet/krijo', function () use ($njoftimiController) {
-    $njoftimiController->publikoAktivitet($_POST);
-});
-
-$router->register('GET', '/aktivitet', function () use ($njoftimiController) {
-    $njoftimiController->shfaqAktivitetet($_GET);
-});
-
-$router->register('POST', '/njoftim/dergo', function () use ($njoftimiController) {
-    $njoftimiController->dergo($_POST);
-});
-
-$router->register('GET', '/njoftim', function () use ($njoftimiController) {
-    $njoftimiController->listo();
-});
-
-$router->register('POST', '/njoftim/lexo', function () use ($njoftimiController) {
-    $njoftimiController->lexo($_POST);
-});
+            $aktivitetiService = new AktivitetiService(
+                $aktivitetiRepository
+            );
 
 
+            // M3 - Krijimi i Controller-it te njoftimeve
+            $njoftimiController = new NjoftimiController(
+                $njoftimiService
+            );
+
+
+            // M3 - Regjistrimi i rrugeve
+
+            $router->register('POST', '/aktivitet/krijo', function () use ($njoftimiController) {
+                $njoftimiController->publikoAktivitet($_POST);
+            });
+
+            $router->register('GET', '/aktivitet', function () use ($njoftimiController) {
+                $njoftimiController->shfaqAktivitetet($_GET);
+            });
+
+            $router->register('POST', '/njoftim/dergo', function () use ($njoftimiController) {
+                $njoftimiController->dergo($_POST);
+            });
+
+            $router->register('GET', '/njoftim', function () use ($njoftimiController) {
+                $njoftimiController->listo();
+            });
+
+            $router->register('POST', '/njoftim/lexo', function () use ($njoftimiController) {
+                $njoftimiController->lexo($_POST);
+            });
+
+
+            // Kthimi i sherbimeve dhe controller-ave
             return [
                 'pdo' => $pdo,
                 'authService' => $authService,
                 'router' => $router,
+
                 'nxenesiService' => $nxenesiService,
                 'nxenesiController' => $nxenesiController,
+
                 'progresiService' => $progresiService,
+                'progresiController' => $progresiController,
+
                 'njoftimiService' => $njoftimiService,
+                'njoftimiController' => $njoftimiController,
+
                 'aktivitetiService' => $aktivitetiService
             ];
 
