@@ -14,4 +14,5 @@ public function shenoSiTeLexuar(
     int $njoftimiId,
     int $prindiId
 ): void;
+public function merrTeGjithePrinderit(): array;
 }
