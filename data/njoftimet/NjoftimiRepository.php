@@ -1,3 +1,4 @@
+
 <?php
 
 class NjoftimiRepository implements INjoftimiRepository
@@ -30,6 +31,7 @@ class NjoftimiRepository implements INjoftimiRepository
         $stmt = $this->pdo->prepare(
             "SELECT * FROM njoftimet WHERE id = :id"
         );
+
         $stmt->execute([':id' => $id]);
 
         $rezultati = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -51,8 +53,8 @@ class NjoftimiRepository implements INjoftimiRepository
         array $prinderit
     ): void {
         $sql = "INSERT INTO njoftimi_prindi
-                (njoftimi_id, prindi_id)
-                VALUES (:njoftimi_id, :prindi_id)";
+                (njoftim_id, prindi_id, statusi)
+                VALUES (:njoftim_id, :prindi_id, 'derguar')";
 
         $stmt = $this->pdo->prepare($sql);
 
@@ -62,7 +64,7 @@ class NjoftimiRepository implements INjoftimiRepository
                 : (int) $prindi;
 
             $stmt->execute([
-                ':njoftimi_id' => $njoftimiId,
+                ':njoftim_id' => $njoftimiId,
                 ':prindi_id' => $prindiId
             ]);
         }
@@ -74,12 +76,12 @@ class NjoftimiRepository implements INjoftimiRepository
     ): void {
         $sql = "UPDATE njoftimi_prindi
                 SET statusi = 'lexuar'
-                WHERE njoftimi_id = :njoftimi_id
+                WHERE njoftim_id = :njoftim_id
                 AND prindi_id = :prindi_id";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
-            ':njoftimi_id' => $njoftimiId,
+            ':njoftim_id' => $njoftimiId,
             ':prindi_id' => $prindiId
         ]);
     }
